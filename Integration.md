@@ -1,0 +1,1 @@
+Here will be description of how to import source code of library to Android Studio or with Maven Central
