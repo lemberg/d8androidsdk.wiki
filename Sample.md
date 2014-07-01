@@ -1,0 +1,1 @@
+Here will be description about sample project of `d8androidsdk`
