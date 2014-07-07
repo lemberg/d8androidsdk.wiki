@@ -1,3 +1,13 @@
+### How to perform requests which are not binded to entities?
+
+`DrupalArrayEntity` - container, implementing collection interface. Can manage drupal and non-drupal entities, providing them with all `DrupalEntity` methods like post, push, pull, delete.
+
+`DrupalEntityContainer` - wrapper object, able to contain drupal or non-drupal entities providing them with all DrupalEntity methods like post, push, pull, delete.
+
+**Note**: in case of raw content item types deserialization issues may occur.
+
+You shouldn’t store instances of this class (or subclasses) as serializable fields: objects, containing subclasses of this entity container won’t be able to deserialize them correctly.
+
 ### How to implement global authentication?
 
 Implement `ILoginManager` interface and pass to `DrupalClient` constructor.
