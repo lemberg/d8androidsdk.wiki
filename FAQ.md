@@ -1,3 +1,7 @@
+### How to implement global authentication?
+
+Implement `ILoginManager` interface and pass to `DrupalClient` constructor.
+
 ### How to cancel request?
 
 You can use drupal client instance to cancel all pending requests
