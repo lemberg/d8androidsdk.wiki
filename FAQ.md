@@ -1,3 +1,7 @@
+### Do my entities have to be inherited from AbstractDrupalEntity?
+
+No, you can just wrap your objects with DrupalEntityContainer or AbstractDrupalArrayEntity to get full api functionality without inheriting AbstractDrupalEntity.
+
 ### How to perform requests which are not binded to entities?
 
 `DrupalArrayEntity` - container, implementing collection interface. Can manage drupal and non-drupal entities, providing them with all `DrupalEntity` methods like post, push, pull, delete.
@@ -53,4 +57,28 @@ drupalClient.setProgressListener(new DrupalClient.RequestProgressListener() {
 		}
 	}
 });
+```
+
+### How to handle non-json requests and responses?
+You have to specify request format you need while creating `DrupalClient` or in `AbstractBaseDrupalEntity` class:
+
+```java
+@override
+protected RequestConfig getRequestConfig(RequestMethod method,Object resultClass)
+{
+	RequestConfig config = super.getRequestConfig(method,resultClass);
+	config.setRequestFormat(RequestFormat.XML);
+	return config;
+}
+```
+and implement `IResponseItem` and  `IPostableItem` interfaces by your class drupal class or container  to customize object serialization and deserialization.
+
+### Can I use your client without any drupal entities? 
+Yes, you can just create BaseRequest objects and deal with them, using our api as simple networking library:
+
+```java
+RequestConfig config = new RequestConfig(respTypeSpec);
+BaseRequest request = new BaseRequest(RequestMethod.GET,
+						"some/relative/url",config);
+myClient.performRequest(request,myTag,myListener,synchronous);
 ```

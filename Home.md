@@ -10,6 +10,13 @@ Main purpose of this library is to make communication with Drupal 8 - based serv
 2. Flexible object serialization / deserialization
 3. API can calculate object differences to perform patch requests
 4. Simple entities request
+5. Automated user re-login
+6. Server connectivity issues notification
+7. Duplicate request filter, allowing to reject or optimize simultaneous duplicate requests to the server
+8. Simplified multipart entity submitting to the server
+9. File fetching from server
+10. DrupalImageView
+
 
 [using google volley]:https://android.googlesource.com/platform/frameworks/volley
 [gson]:https://code.google.com/p/google-gson/
